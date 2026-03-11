@@ -236,15 +236,18 @@ p {
   z-index: 1000;
   padding: 18px 0;
   transition: var(--transition);
-  background: transparent;
+  background: rgba(247, 241, 234, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .navbar.scrolled {
-  background: rgba(247, 241, 234, 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(247, 241, 234, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   padding: 12px 0;
   box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid rgba(210, 191, 174, 0.3);
 }
 
 .navbar .container {
@@ -340,7 +343,9 @@ p {
   padding: 120px 0 80px;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  background:
+    linear-gradient(135deg, rgba(247,241,234,0.87) 0%, rgba(232,221,208,0.84) 100%),
+    url('https://images.unsplash.com/photo-1497215842964-222b430dc094?w=1920&q=80&auto=format') center/cover no-repeat;
 }
 
 .hero::before {
@@ -351,7 +356,7 @@ p {
   width: 600px;
   height: 600px;
   background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
-  opacity: 0.4;
+  opacity: 0.3;
   border-radius: 50%;
   pointer-events: none;
 }
@@ -364,7 +369,7 @@ p {
   width: 400px;
   height: 400px;
   background: radial-gradient(circle, var(--accent-medium) 0%, transparent 70%);
-  opacity: 0.2;
+  opacity: 0.15;
   border-radius: 50%;
   pointer-events: none;
 }
@@ -653,6 +658,7 @@ section {
   justify-content: center;
   margin-bottom: 24px;
   font-size: 1.5rem;
+  overflow: hidden;
 }
 
 .benefit-card h3 {
@@ -714,6 +720,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   margin: 0 auto 20px;
   font-size: 1.8rem;
 }
@@ -765,6 +772,7 @@ section {
   border-radius: 10px;
   display: flex;
   align-items: center;
+  overflow: hidden;
   justify-content: center;
   font-size: 1.2rem;
 }
@@ -906,10 +914,23 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   font-family: var(--font-heading);
   font-weight: 700;
   color: var(--color-white);
   font-size: 1.1rem;
+}
+
+/* Image-based icons & avatars */
+.benefit-icon img,
+.audience-icon img,
+.problem-icon img,
+.contact-info-icon img,
+.author-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
 }
 
 .author-info .name {
@@ -933,7 +954,9 @@ section {
 /* --- Lead Magnet / Offer Section --- */
 .offer-section {
   padding: 80px 0;
-  background: linear-gradient(135deg, var(--color-title) 0%, var(--accent-button) 100%);
+  background:
+    linear-gradient(135deg, rgba(94,71,58,0.92) 0%, rgba(143,115,95,0.88) 100%),
+    url('https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1920&q=80&auto=format') center/cover no-repeat;
   color: var(--color-white);
   position: relative;
   overflow: hidden;
@@ -1118,7 +1141,9 @@ section {
 .final-cta {
   padding: 100px 0;
   text-align: center;
-  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  background:
+    linear-gradient(180deg, rgba(247,241,234,0.90) 0%, rgba(232,221,208,0.88) 100%),
+    url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=80&auto=format') center/cover no-repeat;
 }
 
 .final-cta h2 {
@@ -1388,7 +1413,9 @@ section {
 .page-header {
   padding: 160px 0 80px;
   text-align: center;
-  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  background:
+    linear-gradient(135deg, rgba(247,241,234,0.90) 0%, rgba(232,221,208,0.88) 100%),
+    url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80&auto=format') center/cover no-repeat;
   position: relative;
 }
 
@@ -1439,11 +1466,20 @@ section {
   position: relative;
 }
 
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 0;
+}
+
 .about-image::after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(to top, rgba(94, 71, 58, 0.2), transparent);
+  z-index: 1;
 }
 
 .about-stats {
@@ -1503,6 +1539,7 @@ section {
   align-items: center;
   justify-content: center;
   font-size: 1.3rem;
+  overflow: hidden;
 }
 
 .contact-info-card h4 {
