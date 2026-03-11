@@ -1,0 +1,3 @@
+# Netlify redirects
+/servicios    /index.html#servicios    302
+/proceso      /index.html#proceso      302
